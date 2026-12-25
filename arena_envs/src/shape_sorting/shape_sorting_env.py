@@ -271,7 +271,11 @@ class ShapeSortingEnvironment(ArenaEnvironmentFactory[ShapeSortingEnvironmentCfg
             arena_so101.register()
 
         # Retrieve assets from the registry / build the sorting layout.
-        background = self.asset_registry.get_asset_by_name("maple_table_robolab")()
+        table_cls = self.asset_registry.get_asset_by_name("maple_table_robolab")
+        # The pinned Arena reads its assets from NVIDIA's staging bucket, which no longer has this
+        # one. Drop this line once the pin points at the production bucket.
+        table_cls.usd_path = table_cls.usd_path.replace("omniverse-content-staging", "omniverse-content-production")
+        background = table_cls()
         layout = make_shape_sorting_layout(
             forms=cfg.forms,
             piece_size=cfg.piece_size,
